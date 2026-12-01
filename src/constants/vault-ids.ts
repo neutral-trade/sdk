@@ -7,6 +7,8 @@
  * Auto-generated from the vault registry JSON.
  */
 export enum VaultId {
+  /** Atoma */
+  atoma_92 = 92,
   /** Hachiko */
   hachiko_91 = 91,
   /** Long Only Systematic Growth */
