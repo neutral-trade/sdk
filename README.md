@@ -27,12 +27,14 @@ The generated default program address is still the mainnet program. On devnet, p
 ## Usage
 
 ```ts
-import { createSolanaRpc } from "@solana/kit";
-import { fetchBundle, getVaultById, vaults } from "@neutral-trade/sdk";
+import { address, createSolanaRpc } from "@solana/kit";
+import { fetchBundle, vaults, VaultType } from "@neutral-trade/sdk";
 
 const rpc = createSolanaRpc("https://api.mainnet-beta.solana.com");
-const vault = getVaultById(1); // vault registry, bundled
-const bundle = await fetchBundle(rpc, vault.address);
+// Vault registry, bundled (`getVaultById(id)` returns one entry).
+// fetchBundle reads Bundle vaults only; Drift, Hyperliquid, Kamino and AccountableNav entries are other programs.
+const vault = Object.values(vaults).find((v) => v.type === VaultType.Bundle)!;
+const bundle = await fetchBundle(rpc, address(vault.vaultAddress));
 ```
 
 Build deposit instructions (extensions layer):
