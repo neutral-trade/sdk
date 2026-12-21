@@ -1,5 +1,15 @@
 [
   {
+    "vaultId": 92,
+    "name": "Atoma RWA",
+    "type": "Bundle",
+    "category": "Market Neutral",
+    "vaultAddress": "65hmHLb2kr6wGmYtYdWDBmnMAt9iTRvHEysUzV9HXqQX",
+    "depositToken": "USDC",
+    "pointsMultiplier": 1,
+    "pointsEnabled": true
+  },
+  {
     "vaultId": 91,
     "name": "Hachiko",
     "type": "Bundle",
